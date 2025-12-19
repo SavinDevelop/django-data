@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Mining Tool</title>
+</head>
+<body>
+    <h1>Завантажте дані для аналізу</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Аналізувати</button>
+    </form>
+
+    {% if results %}
+        <h3>Результати моделювання:</h3>
+        <p>{{ results }}</p>
+    {% endif %}
+
+    {% if chart_div %}
+        <div>
+            {{ chart_div|safe }}
+        </div>
+    {% endif %}
+</body>
+</html>
